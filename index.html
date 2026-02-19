@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社AXIATE 採用情報</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+      /* 横スクロール防止 */
+    }
+
+    /* カスタムアニメーション定義 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomOut {
+      from {
+        transform: scale(1.1);
+      }
+
+      to {
+        transform: scale(1.0);
+      }
+    }
+
+    @keyframes pulse-soft {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    /* 適用クラス */
+    .animate-fade-in-up {
+      opacity: 0;
+      /* 初期状態は非表示 */
+      /* JSで .is-visible がついたらアニメーション実行 */
+    }
+
+    .animate-fade-in-up.is-visible {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 順番に表示させるための遅延クラス */
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-300 {
+      animation-delay: 0.3s;
+    }
+
+    .hero-bg-animate {
+      animation: zoomOut 10s ease-out forwards;
+    }
+
+    .hover-bounce:hover {
+      animation: pulse-soft 0.5s ease-in-out;
+    }
+
+    /* スムーススクロール */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-white antialiased">
+
+  <!-- Header -->
+  <header id="main-header" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+    <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+      <div class="text-2xl font-bold tracking-tighter flex items-center gap-2">
+        <span class="text-red-600">AXIATE</span>
+        <span id="header-subtitle"
+          class="text-sm font-normal text-white hidden md:block transition-colors duration-300">RECRUITMENT</span>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <button onclick="scrollToSection('about')"
+          class="nav-link text-sm font-medium hover:text-red-600 transition-colors text-white">ABOUT</button>
+        <button onclick="scrollToSection('data')"
+          class="nav-link text-sm font-medium hover:text-red-600 transition-colors text-white">DATA</button>
+        <button onclick="scrollToSection('works')"
+          class="nav-link text-sm font-medium hover:text-red-600 transition-colors text-white">WORKS</button>
+        <button onclick="scrollToSection('message')"
+          class="nav-link text-sm font-medium hover:text-red-600 transition-colors text-white">MESSAGE</button>
+        <button onclick="scrollToSection('guidelines')"
+          class="nav-link text-sm font-medium hover:text-red-600 transition-colors text-white">GUIDELINES</button>
+        <button onclick="scrollToSection('entry')"
+          class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg">
+          ENTRY
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-white transition-colors duration-300" aria-label="Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu"
+      class="hidden absolute top-full left-0 w-full bg-white shadow-lg py-4 px-4 flex flex-col gap-4 md:hidden border-t animate-fade-in-up is-visible">
+      <button onclick="scrollToSection('about')"
+        class="text-left py-2 border-b border-gray-100 font-medium text-gray-700">ABOUT</button>
+      <button onclick="scrollToSection('data')"
+        class="text-left py-2 border-b border-gray-100 font-medium text-gray-700">DATA</button>
+      <button onclick="scrollToSection('works')"
+        class="text-left py-2 border-b border-gray-100 font-medium text-gray-700">WORKS</button>
+      <button onclick="scrollToSection('message')"
+        class="text-left py-2 border-b border-gray-100 font-medium text-gray-700">MESSAGE</button>
+      <button onclick="scrollToSection('guidelines')"
+        class="text-left py-2 border-b border-gray-100 font-medium text-gray-700">GUIDELINES</button>
+      <button onclick="scrollToSection('entry')"
+        class="bg-red-600 text-white w-full py-3 rounded font-bold text-center">
+        ENTRY
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+    <!-- Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+        alt="Team working together" class="w-full h-full object-cover hero-bg-animate" />
+      <div class="absolute inset-0 bg-gradient-to-r from-gray-900/80 to-gray-900/40"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 md:px-6 text-center md:text-left pt-20">
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in-up is-visible">
+        人とつながり、<br />
+        共に<span class="text-red-500">成長</span>する。
+      </h1>
+      <p
+        class="text-xl md:text-2xl text-gray-200 mb-8 font-light tracking-wide animate-fade-in-up is-visible delay-100">
+        Connected with People, Growing Together.
+      </p>
+      <div class="flex flex-col md:flex-row gap-4 animate-fade-in-up is-visible delay-200">
+        <button onclick="scrollToSection('entry')"
+          class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-xl hover:shadow-red-600/30 flex items-center justify-center gap-2 hover-bounce">
+          エントリー <i data-lucide="chevron-right" width="20"></i>
+        </button>
+        <button onclick="scrollToSection('about')"
+          class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/30 px-8 py-4 rounded-full font-bold text-lg transition-all hover-bounce">
+          会社を知る
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Red Bar -->
+  <div class="bg-red-600 py-12 text-white">
+    <div class="container mx-auto px-4 text-center animate-fade-in-up">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">「心」でつながる組織であること。</h2>
+      <p class="max-w-3xl mx-auto leading-relaxed opacity-90">
+        私たちの組織の原点は、数字や利益だけではありません。<br class="hidden md:block" />
+        一人ひとりが自らの可能性に気づき、そしてお客様と「心」を繋ぐこと。<br />
+        互いを尊重し、高め合い、共に進み続ける。<br />
+        そんな温かな繋がりこそが、想像を超える大きな力を生み出すと信じています。
+      </p>
+    </div>
+  </div>
+
+  <!-- Video Section -->
+  <section class="py-20 bg-black">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-16 animate-fade-in-up">
+        <span class="text-red-500 font-bold tracking-widest uppercase">Movie</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">イメージムービー</h2>
+        <div class="w-16 h-1 bg-red-600 mx-auto mt-6"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto animate-fade-in-up delay-100">
+        <!-- 16:9 Aspect Ratio Container -->
+        <div class="relative w-full pt-[56.25%] overflow-hidden rounded-xl shadow-2xl border border-gray-800">
+          <iframe class="absolute top-0 left-0 w-full h-full"
+            src="https://www.youtube.com/embed/7UBYK-w9PXI?autoplay=1&mute=1&loop=1&playlist=7UBYK-w9PXI&playsinline=1&rel=0&controls=1"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="text-gray-400 text-center mt-4 text-sm">※ 音声はミュートで再生されます。タップして音声をオンにできます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-16 animate-fade-in-up">
+        <span class="text-red-600 font-bold tracking-widest uppercase">About Us</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">若い会社だからこそ、<br />活躍する場がある</h2>
+        <div class="w-16 h-1 bg-red-600 mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6 animate-fade-in-up">
+          <p class="text-lg leading-relaxed text-gray-600">
+            弊社は福岡県福岡市にて通信コンサルティング事業やモバイルソリューション事業、パートナーマーケティング事業、ライフコンサルティングなどを手掛ける企業です。
+          </p>
+          <p class="text-lg leading-relaxed text-gray-600">
+            他にもキャリアチェンジをしたい、お仕事を探している方に向けた人材紹介サービスも行い、多岐に渡り事業を展開しています。
+          </p>
+          <p class="text-lg leading-relaxed text-gray-600">
+            2018年設立と社歴としてはまだまだ若い会社ですが、大阪・長崎にも支店を持つまでに成長しました。今後の業務拡大に伴い、新たな仲間を募集しております。
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 mt-4">
+            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-red-500 hover:shadow-md transition-shadow">
+              <h4 class="font-bold text-gray-900">LIFELINE</h4>
+              <p class="text-sm text-gray-500">ライフライン事業</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow-sm border-l-4 border-red-500 hover:shadow-md transition-shadow">
+              <h4 class="font-bold text-gray-900">CONSULTING</h4>
+              <p class="text-sm text-gray-500">コンサルティング事業</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative animate-fade-in-up delay-200">
+          <img
+            src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
+            alt="Meeting" class="rounded-lg shadow-xl hover:scale-[1.02] transition-transform duration-500" />
+          <div class="absolute -bottom-6 -left-6 bg-red-600 text-white p-6 rounded-lg hidden md:block shadow-lg">
+            <p class="text-sm font-bold opacity-80">ESTABLISHED</p>
+            <p class="text-4xl font-bold">2018</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Section -->
+  <section id="data" class="py-20 bg-white">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-16 animate-fade-in-up">
+        <span class="text-red-600 font-bold tracking-widest uppercase">Data</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">データで見るAXIATE</h2>
+        <div class="w-16 h-1 bg-red-600 mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+        <!-- Stat Item 1 -->
+        <div
+          class="text-center p-6 border rounded-xl hover:shadow-xl transition-all duration-300 group animate-fade-in-up delay-100 hover:-translate-y-2 bg-white">
+          <div class="text-gray-400 mb-2 group-hover:text-red-600 transition-colors flex justify-center"><i
+              data-lucide="users" width="32" height="32"></i></div>
+          <h3 class="text-sm font-bold text-gray-500 mb-2">男女比</h3>
+          <p class="text-3xl font-extrabold text-gray-900">7 : 2</p>
+          <p class="text-xs text-gray-400 mt-1">男性 : 女性</p>
+        </div>
+
+        <!-- Stat Item 2 -->
+        <div
+          class="text-center p-6 border rounded-xl hover:shadow-xl transition-all duration-300 group animate-fade-in-up delay-200 hover:-translate-y-2 bg-white">
+          <div class="text-gray-400 mb-2 group-hover:text-red-600 transition-colors flex justify-center"><i
+              data-lucide="calendar" width="32" height="32"></i></div>
+          <h3 class="text-sm font-bold text-gray-500 mb-2">平均年齢</h3>
+          <p class="text-3xl font-extrabold text-gray-900">22<span class="text-lg ml-1">歳</span></p>
+          <p class="text-xs text-gray-400 mt-1">若手が中心に活躍</p>
+        </div>
+
+        <!-- Stat Item 3 -->
+        <div
+          class="text-center p-6 border rounded-xl hover:shadow-xl transition-all duration-300 group animate-fade-in-up delay-300 hover:-translate-y-2 bg-white">
+          <div class="text-gray-400 mb-2 group-hover:text-red-600 transition-colors flex justify-center"><i
+              data-lucide="dollar-sign" width="32" height="32"></i></div>
+          <h3 class="text-sm font-bold text-gray-500 mb-2">平均年収</h3>
+          <p class="text-3xl font-extrabold text-gray-900">503<span class="text-lg ml-1">万円</span></p>
+          <p class="text-xs text-gray-400 mt-1">成果をしっかり還元</p>
+        </div>
+
+        <!-- Stat Item 4 -->
+        <div
+          class="text-center p-6 border rounded-xl hover:shadow-xl transition-all duration-300 group animate-fade-in-up delay-100 md:delay-100 hover:-translate-y-2 bg-white">
+          <div class="text-gray-400 mb-2 group-hover:text-red-600 transition-colors flex justify-center"><i
+              data-lucide="briefcase" width="32" height="32"></i></div>
+          <h3 class="text-sm font-bold text-gray-500 mb-2">営業未経験率</h3>
+          <p class="text-3xl font-extrabold text-gray-900">11<span class="text-lg ml-1">%</span></p>
+          <p class="text-xs text-gray-400 mt-1">研修制度充実</p>
+        </div>
+
+        <!-- Stat Item 5 -->
+        <div
+          class="text-center p-6 border rounded-xl hover:shadow-xl transition-all duration-300 group animate-fade-in-up delay-200 hover:-translate-y-2 bg-white">
+          <div class="text-gray-400 mb-2 group-hover:text-red-600 transition-colors flex justify-center"><i
+              data-lucide="heart" width="32" height="32"></i></div>
+          <h3 class="text-sm font-bold text-gray-500 mb-2">子育て社員比</h3>
+          <p class="text-3xl font-extrabold text-gray-900">5<span class="text-lg ml-1">%</span></p>
+          <p class="text-xs text-gray-400 mt-1">柔軟な働き方</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selection Flow -->
+  <section class="py-16 bg-red-50">
+    <div class="container mx-auto px-4 md:px-6">
+      <h3 class="text-2xl font-bold text-center mb-10 animate-fade-in-up">選考の流れ</h3>
+      <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-0 animate-fade-in-up delay-100">
+        <!-- Step 1 -->
+        <div
+          class="bg-white px-8 py-6 rounded-lg shadow-md text-center w-full md:w-48 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+          <div
+            class="absolute top-0 left-0 w-1 h-full bg-red-500 transition-all duration-300 group-hover:w-full group-hover:opacity-10">
+          </div>
+          <span class="text-xs font-bold text-red-500 block mb-1">STEP 01</span>
+          <span class="font-bold text-lg">応募</span>
+        </div>
+        <div class="hidden md:block text-red-300 animate-pulse">
+          <i data-lucide="chevron-right" width="32" height="32"></i>
+        </div>
+        <div class="md:hidden text-red-300 transform rotate-90 my-2 animate-pulse">
+          <i data-lucide="chevron-right" width="24" height="24"></i>
+        </div>
+
+        <!-- Step 2 -->
+        <div
+          class="bg-white px-8 py-6 rounded-lg shadow-md text-center w-full md:w-48 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+          <div
+            class="absolute top-0 left-0 w-1 h-full bg-red-500 transition-all duration-300 group-hover:w-full group-hover:opacity-10">
+          </div>
+          <span class="text-xs font-bold text-red-500 block mb-1">STEP 02</span>
+          <span class="font-bold text-lg">書類選考</span>
+        </div>
+        <div class="hidden md:block text-red-300 animate-pulse">
+          <i data-lucide="chevron-right" width="32" height="32"></i>
+        </div>
+        <div class="md:hidden text-red-300 transform rotate-90 my-2 animate-pulse">
+          <i data-lucide="chevron-right" width="24" height="24"></i>
+        </div>
+
+        <!-- Step 3 -->
+        <div
+          class="bg-white px-8 py-6 rounded-lg shadow-md text-center w-full md:w-48 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+          <div
+            class="absolute top-0 left-0 w-1 h-full bg-red-500 transition-all duration-300 group-hover:w-full group-hover:opacity-10">
+          </div>
+          <span class="text-xs font-bold text-red-500 block mb-1">STEP 03</span>
+          <span class="font-bold text-lg">面接</span>
+        </div>
+        <div class="hidden md:block text-red-300 animate-pulse">
+          <i data-lucide="chevron-right" width="32" height="32"></i>
+        </div>
+        <div class="md:hidden text-red-300 transform rotate-90 my-2 animate-pulse">
+          <i data-lucide="chevron-right" width="24" height="24"></i>
+        </div>
+
+        <!-- Step 4 -->
+        <div
+          class="bg-white px-8 py-6 rounded-lg shadow-md text-center w-full md:w-48 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+          <div
+            class="absolute top-0 left-0 w-1 h-full bg-red-500 transition-all duration-300 group-hover:w-full group-hover:opacity-10">
+          </div>
+          <span class="text-xs font-bold text-red-500 block mb-1">STEP 04</span>
+          <span class="font-bold text-lg">採用</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works Section -->
+  <section id="works" class="py-20 bg-gray-900 text-white">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-16 animate-fade-in-up">
+        <span class="text-red-500 font-bold tracking-widest uppercase">Works</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">事業内容</h2>
+        <div class="w-16 h-1 bg-red-500 mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="bg-gray-800 rounded-lg overflow-hidden group animate-fade-in-up">
+          <div class="h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80"
+              alt="Telephone Marketing"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
+              <span class="bg-red-600 w-2 h-8 block rounded-full transition-all duration-300 group-hover:h-10"></span>
+              テレフォンマーケティング
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              訪問営業するためのテレアポイントをお任せします。メインの商材としては、新電力やBBIQ(光インターネット回線)、ウォーターサーバーなどです。
+              実践を通じて業務を覚えながら、スキルアップを目指せます。
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-lg overflow-hidden group animate-fade-in-up delay-100">
+          <div class="h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80"
+              alt="Visiting Sales"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
+              <span class="bg-red-600 w-2 h-8 block rounded-full transition-all duration-300 group-hover:h-10"></span>
+              訪問販売
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              テレアポイントがとれたお客様の事務所やご自宅を訪問し、提案営業を行っていただきます。お客様の抱える問題やご不安に対し、先回りして解決策を提示することが大切です。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message Section -->
+  <section id="message" class="py-20 bg-white">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="bg-gray-50 rounded-3xl p-8 md:p-16 flex flex-col md:flex-row gap-12 items-center animate-fade-in-up">
+        <div class="w-full md:w-1/3">
+          <div class="aspect-[3/4] bg-gray-200 rounded-lg overflow-hidden relative shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1587&q=80"
+              alt="CEO" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <div class="absolute bottom-4 left-4 bg-white/90 px-4 py-2 rounded text-sm font-bold shadow-md">
+              代表者メッセージ
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-2/3">
+          <span class="text-red-600 font-bold tracking-widest uppercase mb-2 block">Message</span>
+          <h2 class="text-3xl font-bold mb-6">価値あるものを創造する企業</h2>
+          <div class="prose prose-lg text-gray-600 leading-relaxed space-y-4">
+            <p>
+              株式会社AXIATEは、<strong class="text-gray-900 bg-red-50 px-1">AXIA「価値あるもの」CREATE「創造する」</strong>という理念のもと、
+              価値あるもの＝「人」と考え、1人1人が自分の良さに気付き、その力を集合させ、これからの時代を創造していきたいと考えております。
+            </p>
+            <p>
+              現在活躍している社員の多くも営業未経験からのスタート。若いメンバーで活気のある職場です。
+            </p>
+            <p>
+              社員の頑張りは正当に評価し、しっかり給与に反映しています。ぜひ一緒に会社を盛り上げてくれる方を募集します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welfare & Environment -->
+  <section class="py-20 bg-red-600 text-white relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2 animate-pulse">
+    </div>
+    <div class="container mx-auto px-4 md:px-6 relative z-10">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="animate-fade-in-up">
+          <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+            <i data-lucide="check-circle" class="text-red-200"></i> 福利厚生について
+          </h3>
+          <div class="space-y-6">
+            <div
+              class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-colors duration-300">
+              <h4 class="text-xl font-bold mb-2 text-white">社会保険完備</h4>
+              <p class="text-red-100">雇用保険、労災保険、健康保険、介護保険、厚生年金に加入していただけます。安心して長く働ける環境です。</p>
+            </div>
+            <div
+              class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-colors duration-300">
+              <h4 class="text-xl font-bold mb-2 text-white">社員旅行</h4>
+              <p class="text-red-100">親睦も兼ねて年一回、社員旅行を実施しています。（※情勢等を参考に判断）チームワークを高める大切な時間です。</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 animate-fade-in-up delay-100">
+          <img
+            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80"
+            class="rounded-lg shadow-lg object-cover h-48 w-full hover:scale-105 transition-transform duration-500"
+            alt="Office 1" />
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1771&q=80"
+            class="rounded-lg shadow-lg object-cover h-48 w-full translate-y-8 hover:translate-y-6 transition-transform duration-500"
+            alt="Office 2" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guidelines Section -->
+  <section id="guidelines" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-16 animate-fade-in-up">
+        <span class="text-red-600 font-bold tracking-widest uppercase">Requirements</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">募集要項</h2>
+        <div class="w-16 h-1 bg-red-600 mx-auto mt-6"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden animate-fade-in-up">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <tbody id="requirements-table">
+              <!-- JSで生成も可能だが、静的に記述して安定させる -->
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">募集職種</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">営業職</td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">資格等</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">
+                  <div><span class="font-bold">必須：</span>コミュニケーション能力<br /><span class="font-bold">優遇：</span>特になし</div>
+                </td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">採用区分</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">正社員</td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">就業場所</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">〒810-0001 福岡県福岡市中央区天神3-5-22
+                  天神プラストロワ7F</td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">勤務時間</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">10：00 〜 19：00（休憩1H／指定時間なし）
+                </td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">昇給／賞与</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">随時 ／ 毎月インセンティブ発生</td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">休日</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">週休2日制(日・月）／ 年間休日110日</td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">年収例</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2"><span
+                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold text-gray-600">入社半年</span> <span
+                        class="font-bold text-red-600">400万円</span></div>
+                    <div class="flex items-center gap-2"><span
+                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold text-gray-600">入社1年</span> <span
+                        class="font-bold text-red-600">450万円</span></div>
+                    <div class="flex items-center gap-2"><span
+                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold text-gray-600">入社2年</span> <span
+                        class="font-bold text-red-600">600万円</span></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">試用期間</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">あり（3ヶ月）</td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">保険</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">健康保険／厚生年金保険／労災保険／雇用保険／介護保険
+                </td>
+              </tr>
+              <tr class="border-b last:border-b-0 hover:bg-gray-50 transition-colors group">
+                <th class="p-5 bg-gray-100 font-bold text-gray-700 w-1/3 md:w-1/4 align-top">その他手当</th>
+                <td class="p-5 text-gray-600 group-hover:text-gray-900 transition-colors">
+                  残業手当／深夜残業手当／休日出勤手当／通勤手当／出張手当／住宅手当／役職手当／資格手当／扶養手当／皆勤手当</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-gray-800 p-6 text-white text-center">
+          <p className="font-bold mb-2">採用に関するお問い合わせ</p>
+          <div
+            class="text-3xl font-bold flex justify-center items-center gap-2 text-red-500 hover:scale-105 transition-transform duration-300">
+            <i data-lucide="phone"></i> 092-555-5795
+          </div>
+          <p class="text-sm mt-2 opacity-70">受付時間：10：00 〜 19：00 / 採用担当：西村</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Entry Form -->
+  <section id="entry" class="py-20 bg-white">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-16 animate-fade-in-up">
+        <span class="text-red-600 font-bold tracking-widest uppercase">Entry</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">エントリー</h2>
+        <div class="w-16 h-1 bg-red-600 mx-auto mt-6"></div>
+      </div>
+
+      <form class="max-w-2xl mx-auto space-y-6 animate-fade-in-up">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label class="text-sm font-bold text-gray-700">氏名 <span class="text-red-500">*</span></label>
+            <input type="text"
+              class="w-full p-3 border rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-gray-50 transition-colors"
+              placeholder="山田 太郎" required />
+          </div>
+          <div class="space-y-2">
+            <label class="text-sm font-bold text-gray-700">年齢 <span class="text-red-500">*</span></label>
+            <input type="number"
+              class="w-full p-3 border rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-gray-50 transition-colors"
+              placeholder="22" required />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-gray-700">現在のご職業 <span class="text-red-500">*</span></label>
+          <input type="text"
+            class="w-full p-3 border rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-gray-50 transition-colors"
+            placeholder="大学生、会社員など" required />
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label class="text-sm font-bold text-gray-700">メールアドレス <span class="text-red-500">*</span></label>
+            <input type="email"
+              class="w-full p-3 border rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-gray-50 transition-colors"
+              placeholder="example@axiate.co.jp" required />
+          </div>
+          <div class="space-y-2">
+            <label class="text-sm font-bold text-gray-700">携帯電話番号 <span class="text-red-500">*</span></label>
+            <input type="tel"
+              class="w-full p-3 border rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-gray-50 transition-colors"
+              placeholder="090-1234-5678" required />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-gray-700">住所</label>
+          <input type="text"
+            class="w-full p-3 border rounded focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-gray-50 transition-colors"
+            placeholder="福岡県福岡市..." />
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-gray-700 block mb-2">採用形態 <span class="text-red-500">*</span></label>
+          <div class="flex gap-6">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-red-600 transition-colors">
+              <input type="radio" name="type" class="text-red-600 focus:ring-red-500 accent-red-600" checked />
+              <span>正社員（新卒）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-red-600 transition-colors">
+              <input type="radio" name="type" class="text-red-600 focus:ring-red-500 accent-red-600" />
+              <span>正社員（中途）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-6">
+          <button type="submit"
+            class="w-full bg-red-600 text-white font-bold py-4 rounded-lg hover:bg-red-700 transition-all shadow-lg text-lg transform hover:scale-[1.02] active:scale-95">
+            上記の内容で送信する
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-center md:text-left">
+          <h2 class="text-3xl font-bold tracking-tighter mb-2">
+            <span class="text-red-600">AXIATE</span> INC.
+          </h2>
+          <p class="text-gray-400 text-sm">株式会社AXIATE</p>
+          <div class="mt-4 text-gray-400 text-sm flex flex-col gap-1">
+            <p class="flex items-center justify-center md:justify-start gap-2"><i data-lucide="map-pin" width="16"></i>
+              〒810-0001 福岡県福岡市中央区天神3-5-22 天神プラストロワ7F</p>
+            <p class="flex items-center justify-center md:justify-start gap-2"><i data-lucide="phone" width="16"></i>
+              092-555-5795</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">About</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Data</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Works</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Recruit</a>
+          <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="mt-12 text-center text-gray-600 text-xs border-t border-gray-800 pt-8">
+        &copy; <span id="year"></span> AXIATE Inc. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Lucide Iconsの初期化
+    lucide.createIcons();
+
+    // 年号の自動更新
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ヘッダーのスクロール制御
+    const header = document.getElementById('main-header');
+    const headerSubtitle = document.getElementById('header-subtitle');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+    function updateHeader() {
+      if (window.scrollY > 50) {
+        header.classList.add('bg-white', 'shadow-md', 'py-2');
+        header.classList.remove('bg-transparent', 'py-4');
+        headerSubtitle.classList.replace('text-white', 'text-gray-600');
+        navLinks.forEach(link => link.classList.replace('text-white', 'text-gray-800'));
+        mobileMenuBtn.classList.replace('text-white', 'text-gray-800');
+      } else {
+        header.classList.remove('bg-white', 'shadow-md', 'py-2');
+        header.classList.add('bg-transparent', 'py-4');
+        headerSubtitle.classList.replace('text-gray-600', 'text-white');
+        navLinks.forEach(link => link.classList.replace('text-gray-800', 'text-white'));
+        mobileMenuBtn.classList.replace('text-gray-800', 'text-white');
+      }
+    }
+    window.addEventListener('scroll', updateHeader);
+    updateHeader(); // 初期ロード時にも実行
+
+    // モバイルメニューの制御
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      // アイコンの切り替え (menu <-> x)
+      const iconName = mobileMenu.classList.contains('hidden') ? 'menu' : 'x';
+      mobileMenuBtn.innerHTML = `<i data-lucide="${iconName}"></i>`;
+      lucide.createIcons(); // 新しいアイコンをレンダリング
+    });
+
+    // スムーススクロール関数
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        // モバイルメニューが開いていたら閉じる
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.innerHTML = `<i data-lucide="menu"></i>`;
+          lucide.createIcons();
+        }
+      }
+    }
+
+    // Intersection Observerによるスクロールアニメーション
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15 // 15%見えたら発火
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target); // 一度発火したら監視を停止
+        }
+      });
+    }, observerOptions);
+
+    // アニメーション対象の要素を監視
+    document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+      observer.observe(el);
+    });
+
+  </script>
+</body>
+
+</html>
